@@ -24,19 +24,19 @@ return {
 		config = function(_, opts)
 			require("which-key").add({
 				{
-					"<Leader>e",
+					"<Leader>f",
 					"<cmd>Neotree filesystem float reveal toggle<cr>",
 					silent = true,
 					desc = "Schwebenden Dateimanager umschalten",
 				},
 				{
-					"<Leader>o",
+					"<Leader>y",
 					"<cmd>Neotree filesystem float reveal toggle<cr>",
 					silent = true,
 					desc = "Schwebenden Dateimanager umschalten",
 				},
 				{
-					"<Leader>E",
+					"<Leader>F",
 					"<cmd>Neotree filesystem left reveal toggle<cr>",
 					silent = true,
 					desc = "Dateimanager links umschalten",

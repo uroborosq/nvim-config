@@ -9,7 +9,7 @@ return {
 	"stevearc/conform.nvim",
 	keys = {
 		{
-			"<Leader>lf",
+			"<Leader>it",
 			function()
 				require("conform").format()
 			end,

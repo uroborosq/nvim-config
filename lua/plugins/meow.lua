@@ -3,25 +3,25 @@ return {
 	dependencies = { "MunifTanjim/nui.nvim" },
 	config = function()
 		-- Using lua functions
-		vim.keymap.set("n", "<leader>yt", function()
+		vim.keymap.set("n", "<leader>jb", function()
 			require("meow.yarn").open_tree("type_hierarchy", "supertypes")
 		end, { desc = "Typhierarchie (Obertypen)" })
-		vim.keymap.set("n", "<leader>yT", function()
+		vim.keymap.set("n", "<leader>jB", function()
 			require("meow.yarn").open_tree("type_hierarchy", "subtypes")
 		end, { desc = "Typhierarchie (Untertypen)" })
-		vim.keymap.set("n", "<leader>yc", function()
+		vim.keymap.set("n", "<leader>jd", function()
 			require("meow.yarn").open_tree("call_hierarchy", "callers")
 		end, { desc = "Aufrufhierarchie (Aufrufer)" })
-		vim.keymap.set("n", "<leader>yC", function()
+		vim.keymap.set("n", "<leader>jD", function()
 			require("meow.yarn").open_tree("call_hierarchy", "callees")
 		end, { desc = "Aufrufhierarchie (Aufgerufene)" })
-		vim.keymap.set("n", "<leader>yl", "<Plug>(MeowYarnLast)", { desc = "Letzte Hierarchie erneut öffnen" })
+		vim.keymap.set("n", "<leader>ji", "<Plug>(MeowYarnLast)", { desc = "Letzte Hierarchie erneut öffnen" })
 
 		-- Or using commands
-		vim.keymap.set("n", "<leader>yS", "<Cmd>MeowYarn type super<CR>", { desc = "Obertypen" })
-		vim.keymap.set("n", "<leader>ys", "<Cmd>MeowYarn type sub<CR>", { desc = "Untertypen" })
-		vim.keymap.set("n", "<leader>yC", "<Cmd>MeowYarn call callers<CR>", { desc = "Aufrufer" })
-		vim.keymap.set("n", "<leader>yc", "<Cmd>MeowYarn call callees<CR>", { desc = "Aufgerufene" })
+		vim.keymap.set("n", "<leader>jR", "<Cmd>MeowYarn type super<CR>", { desc = "Obertypen" })
+		vim.keymap.set("n", "<leader>jr", "<Cmd>MeowYarn type sub<CR>", { desc = "Untertypen" })
+		vim.keymap.set("n", "<leader>jD", "<Cmd>MeowYarn call callers<CR>", { desc = "Aufrufer" })
+		vim.keymap.set("n", "<leader>jd", "<Cmd>MeowYarn call callees<CR>", { desc = "Aufgerufene" })
 		-- default
 		require("meow.yarn").setup({
 			window = {

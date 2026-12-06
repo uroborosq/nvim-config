@@ -1,5 +1,5 @@
-local search_prefix = "<Leader>f"
-local lang_prefix = "<Leader>l"
+local search_prefix = "<Leader>t"
+local lang_prefix = "<Leader>i"
 
 -- Anzeigename eines Puffers: toggleterm-Name, Vordergrundprozess des Terminals oder Dateipfad
 local function buf_label(buf)
@@ -152,7 +152,7 @@ return {
 			require("which-key").add({
 				{ search_prefix, group = "Suchen" },
 				{
-					search_prefix .. "m",
+					search_prefix .. "h",
 					function()
 						builtin.find_files({
 							find_command = {
@@ -187,38 +187,38 @@ return {
 					end,
 					desc = "Go-Dateien suchen",
 				},
-				{ search_prefix .. "f", builtin.find_files, desc = "Dateien suchen" },
-				{ search_prefix .. "o", builtin.oldfiles, desc = "Zuletzt verwendete Dateien" },
-				{ search_prefix .. "k", builtin.keymaps, desc = "Tastenbelegungen suchen" },
+				{ search_prefix .. "t", builtin.find_files, desc = "Dateien suchen" },
+				{ search_prefix .. "y", builtin.oldfiles, desc = "Zuletzt verwendete Dateien" },
+				{ search_prefix .. "e", builtin.keymaps, desc = "Tastenbelegungen suchen" },
 				{
-					search_prefix .. "b",
+					search_prefix .. "z",
 					function()
 						require("telescope").extensions.scope.buffers()
 					end,
 					desc = "Puffer suchen",
 				},
 				{ search_prefix .. "w", builtin.live_grep, desc = "Text suchen (Live-Grep)" },
-				{ search_prefix .. "t", tab_picker, desc = "Tabs durchsuchen" },
-				{ search_prefix .. "T", builtin.colorscheme, desc = "Farbschema wählen" },
+				{ search_prefix .. "b", tab_picker, desc = "Tabs durchsuchen" },
+				{ search_prefix .. "B", builtin.colorscheme, desc = "Farbschema wählen" },
 				{
-					search_prefix .. "z",
+					search_prefix .. "x",
 					function()
 						require("telescope").extensions.zoxide.list()
 					end,
 					desc = "Verzeichnisse suchen (zoxide)",
 				},
-				{ search_prefix .. "n", "<cmd>Telescope notify<cr>", desc = "Benachrichtigungen durchsuchen", silent = true },
-				{ lang_prefix .. "s", "<cmd>Telescope aerial<cr>", desc = "Symbole suchen (Aerial)", silent = true },
-				{ lang_prefix .. "D", builtin.diagnostics, desc = "Diagnosen anzeigen" },
-				{ lang_prefix .. "R", builtin.lsp_references, desc = "Referenzen suchen" },
+				{ search_prefix .. "k", "<cmd>Telescope notify<cr>", desc = "Benachrichtigungen durchsuchen", silent = true },
+				{ lang_prefix .. "r", "<cmd>Telescope aerial<cr>", desc = "Symbole suchen (Aerial)", silent = true },
+				{ lang_prefix .. "S", builtin.diagnostics, desc = "Diagnosen anzeigen" },
+				{ lang_prefix .. "P", builtin.lsp_references, desc = "Referenzen suchen" },
 				{ search_prefix .. "<cr>", builtin.resume, desc = "Letzte Suche fortsetzen" },
 				{ "gy", builtin.lsp_type_definitions, desc = "Zur Typdefinition gehen" },
 				{ "gri", builtin.lsp_implementations, desc = "Implementierungen suchen" },
-				{ lang_prefix .. "i", builtin.lsp_implementations, desc = "Implementierungen suchen" },
+				{ lang_prefix .. "u", builtin.lsp_implementations, desc = "Implementierungen suchen" },
 				{ lang_prefix .. "G", builtin.lsp_dynamic_workspace_symbols, desc = "Workspace-Symbole suchen" },
-				-- { lang_prefix .. "r", vim.lsp.buf.rename, desc = "LSP symbol rename" },
+				-- { lang_prefix .. "p", vim.lsp.buf.rename, desc = "LSP symbol rename" },
 				{ "gd", builtin.lsp_definitions, desc = "Zur Definition gehen" },
-				{ lang_prefix .. "I", vim.lsp.buf.typehierarchy, desc = "Typhierarchie anzeigen" },
+				{ lang_prefix .. "U", vim.lsp.buf.typehierarchy, desc = "Typhierarchie anzeigen" },
 			})
 
 			local mappings = {

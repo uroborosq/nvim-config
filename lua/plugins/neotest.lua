@@ -1,4 +1,4 @@
-local prefix = "<leader>t"
+local prefix = "<leader>b"
 return {
 	{
 		"nvim-neotest/neotest",
@@ -10,49 +10,49 @@ return {
 		},
 		keys = {
 			{
-				prefix .. "t",
+				prefix .. "b",
 				function()
 					require("neotest").run.run()
 				end,
 				desc = "Nächstgelegenen Test ausführen",
 			},
 			{
-				prefix .. "f",
+				prefix .. "t",
 				function()
 					require("neotest").run.run(vim.fn.expand("%"))
 				end,
 				desc = "Alle Tests der Datei ausführen",
 			},
 			{
-				prefix .. "d",
+				prefix .. "s",
 				function()
 					require("neotest").run.run({ strategy = "dap" })
 				end,
 				desc = "Nächstgelegenen Test debuggen",
 			},
 			{
-				prefix .. "h",
+				prefix .. "m",
 				function()
 					require("neotest").output.open()
 				end,
 				desc = "Testausgabe anzeigen",
 			},
 			{
-				prefix .. "o",
+				prefix .. "y",
 				function()
 					require("neotest").output_panel.open()
 				end,
 				desc = "Ausgabefenster öffnen",
 			},
 			{
-				"]t",
+				"]b",
 				function()
 					require("neotest").jump.next()
 				end,
 				desc = "Nächster Test",
 			},
 			{
-				"[t",
+				"[b",
 				function()
 					require("neotest").jump.prev()
 				end,
@@ -93,28 +93,28 @@ return {
 		"andythigpen/nvim-coverage",
 		keys = {
 			{
-				prefix .. "c" .. "t",
+				prefix .. "d" .. "b",
 				function()
 					require("coverage").toggle()
 				end,
 				desc = "Abdeckungszeichen umschalten",
 			},
 			{
-				prefix .. "c" .. "s",
+				prefix .. "d" .. "r",
 				function()
 					require("coverage").summary()
 				end,
 				desc = "Abdeckungsübersicht anzeigen",
 			},
 			{
-				prefix .. "c" .. "c",
+				prefix .. "d" .. "d",
 				function()
 					require("coverage").clear()
 				end,
 				desc = "Abdeckungszeichen entfernen",
 			},
 			{
-				prefix .. "c" .. "l",
+				prefix .. "d" .. "i",
 				function()
 					require("coverage").load(true)
 				end,

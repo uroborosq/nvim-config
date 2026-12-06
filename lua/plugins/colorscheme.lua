@@ -56,7 +56,7 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 	end,
 })
 
-vim.keymap.set({ "n" }, "<leader>ub", function()
+vim.keymap.set({ "n" }, "<leader>lz", function()
 	if vim.o.background == "light" then
 		vim.o.background = "dark"
 	else
@@ -64,7 +64,7 @@ vim.keymap.set({ "n" }, "<leader>ub", function()
 	end
 end, { silent = true, desc = "Hell / Dunkel umschalten" })
 
-vim.keymap.set({ "n" }, "<leader>ut", function()
+vim.keymap.set({ "n" }, "<leader>lb", function()
 	if transparent == true then
 		transparent = false
 	else

@@ -1,4 +1,4 @@
-local harpoon_prefix = "<leader>h"
+local harpoon_prefix = "<leader>m"
 
 return {
 	{
@@ -257,7 +257,7 @@ return {
 					desc = "Datei hinzufügen (Branch)",
 				},
 				{
-					harpoon_prefix .. "h",
+					harpoon_prefix .. "m",
 					function()
 						open_telescope_for_branch()
 					end,
@@ -292,14 +292,14 @@ return {
 					desc = "Zu Datei 4 springen (Branch)",
 				},
 				{
-					"]m",
+					"]h",
 					function()
 						list_for_branch():next()
 					end,
 					desc = "Nächste Harpoon-Datei (Branch)",
 				},
 				{
-					"[m",
+					"[h",
 					function()
 						list_for_branch():prev()
 					end,

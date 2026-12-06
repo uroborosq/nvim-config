@@ -3,7 +3,7 @@ return {
 		"rcarriga/nvim-notify",
 		keys = {
 			{
-				"<leader>nc",
+				"<leader>kd",
 				function()
 					pcall(function()
 						vim.cmd("NoiceDismiss")

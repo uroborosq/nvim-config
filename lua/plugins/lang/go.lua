@@ -21,7 +21,8 @@ return {
 		"uroborosq/uq-go-rename",
 		build = "go build -o uq-go-rename ./cmd/uq-go-rename",
 		ft = "go",
-		opts = {},
+		-- Colemak-DH: Standard <leader>lr nach Tastenposition
+		opts = { keymap = "<leader>ip" },
 	},
 	{
 		"neovim/nvim-lspconfig",

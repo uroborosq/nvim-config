@@ -29,9 +29,9 @@ return {
 					},
 				},
 			})
-			vim.keymap.set("n", "<Leader>;", dropbar_api.pick, { desc = "Symbol in der Winbar wählen" })
-			vim.keymap.set("n", "[;", dropbar_api.goto_context_start, { desc = "Zum Anfang des aktuellen Kontexts" })
-			vim.keymap.set("n", "];", dropbar_api.select_next_context, { desc = "Nächsten Kontext auswählen" })
+			vim.keymap.set("n", "<Leader>o", dropbar_api.pick, { desc = "Symbol in der Winbar wählen" })
+			vim.keymap.set("n", "[o", dropbar_api.goto_context_start, { desc = "Zum Anfang des aktuellen Kontexts" })
+			vim.keymap.set("n", "]o", dropbar_api.select_next_context, { desc = "Nächsten Kontext auswählen" })
 		end,
 	},
 }

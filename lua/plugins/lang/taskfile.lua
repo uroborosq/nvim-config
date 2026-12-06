@@ -2,7 +2,8 @@ return {
 	{
 		"dasvh/taskfile.nvim",
 		config = function()
-			require("taskfile").setup()
+			-- Colemak-DH: Standard <leader>tr nach Tastenposition
+			require("taskfile").setup({ keymaps = { rerun = "<leader>bp" } })
 		end,
 	},
 }

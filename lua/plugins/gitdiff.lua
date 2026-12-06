@@ -46,10 +46,10 @@ return {
 			})
 
 			require("which-key").add({
-				{ "<leader>gd", ":DiffviewOpen<CR>", desc = "Diffview öffnen" },
-				{ "<leader>gD", ":DiffviewClose<CR>", desc = "Diffview schließen" },
+				{ "<leader>gs", ":DiffviewOpen<CR>", desc = "Diffview öffnen" },
+				{ "<leader>gS", ":DiffviewClose<CR>", desc = "Diffview schließen" },
 				{
-					"<leader>gX",
+					"<leader>gC",
 					function()
 						local lib = require("diffview.lib")
 						local views = {}
@@ -64,10 +64,10 @@ return {
 					end,
 					desc = "Alle Diffview-Tabs schließen",
 				},
-				{ "<leader>gc", ":DiffviewFileHistory %<CR>", desc = "Dateiverlauf" },
-				{ "<leader>gb", ":DiffviewOpen ", desc = "Diff mit Branch" },
-				{ "<leader>gm", ":DiffviewOpen main<CR>", desc = "Diff mit main" },
-				{ "<leader>gC", ":DiffviewFileHistory<CR>", desc = "Repository-Verlauf" },
+				{ "<leader>gd", ":DiffviewFileHistory %<CR>", desc = "Dateiverlauf" },
+				{ "<leader>gz", ":DiffviewOpen ", desc = "Diff mit Branch" },
+				{ "<leader>gh", ":DiffviewOpen main<CR>", desc = "Diff mit main" },
+				{ "<leader>gD", ":DiffviewFileHistory<CR>", desc = "Repository-Verlauf" },
 			})
 		end,
 	},

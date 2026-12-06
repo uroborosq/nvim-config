@@ -81,7 +81,7 @@ return {
 		},
 		keys = {
 			{
-				"<leader>T",
+				"<leader>B",
 				"<cmd>ToggleTerm direction=tab<cr>",
 				desc = "Terminal in neuem Tab",
 				silent = true,
@@ -134,10 +134,10 @@ return {
 				desc = "Terminal umschalten",
 				silent = true,
 			},
-			{ "<C-Space>n", new_term, mode = { "n", "t" }, desc = "Neues Terminal" },
+			{ "<C-Space>k", new_term, mode = { "n", "t" }, desc = "Neues Terminal" },
 			{ "<C-Space>]", function() cycle_term(1) end, mode = { "n", "t" }, desc = "Nächstes Terminal" },
 			{ "<C-Space>[", function() cycle_term(-1) end, mode = { "n", "t" }, desc = "Vorheriges Terminal" },
-			{ "<C-Space>r", rename_term, mode = { "n", "t" }, desc = "Terminal umbenennen" },
+			{ "<C-Space>p", rename_term, mode = { "n", "t" }, desc = "Terminal umbenennen" },
 		},
 		opts = {
 			shell = get_shell(),

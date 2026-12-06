@@ -3,7 +3,7 @@ return {
 		"uroborosq/uq-markdown",
 		ft = { "markdown" },
 		keys = {
-			{ "<Leader>mm", "<cmd>MdPreviewToggle<cr>", desc = "Markdown-Vorschau umschalten", silent = true },
+			{ "<Leader>hh", "<cmd>MdPreviewToggle<cr>", desc = "Markdown-Vorschau umschalten", silent = true },
 		},
 	},
 	{
@@ -16,7 +16,7 @@ return {
 			vim.g.markview_cmp_loaded = true
 		end,
 		keys = {
-			{ "<Leader>mt", "<cmd>Markview toggle<cr>", desc = "Markview-Darstellung umschalten", silent = true },
+			{ "<Leader>hb", "<cmd>Markview toggle<cr>", desc = "Markview-Darstellung umschalten", silent = true },
 			{
 				"<LocalLeader><Space>",
 				function()
@@ -31,7 +31,7 @@ return {
 				silent = true,
 			},
 			{
-				"<Leader>mr",
+				"<Leader>hp",
 				function()
 					local actions = require("markview.actions")
 					local buf = vim.api.nvim_get_current_buf()

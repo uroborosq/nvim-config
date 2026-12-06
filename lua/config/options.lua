@@ -10,7 +10,7 @@ vim.opt.hlsearch = false
 
 -- undotree
 vim.cmd("packadd nvim.undotree")
-vim.keymap.set({ "n" }, "<leader>U", "<cmd>Undotree<cr>", { noremap = true, silent = true, desc = "Undo-Verlauf umschalten" })
+vim.keymap.set({ "n" }, "<leader>L", "<cmd>Undotree<cr>", { noremap = true, silent = true, desc = "Undo-Verlauf umschalten" })
 
 local undo_dir = vim.fn.stdpath("data") .. "/undo"
 
@@ -51,10 +51,10 @@ vim.keymap.set({ "n" }, "<esc>", "<cmd>noh<cr>", { silent = true, desc = "Suchhe
 map("n", "<leader>w", "<cmd>w<cr>", vim.tbl_extend("force", opts, { desc = "Datei speichern" }))
 map("n", "<leader>q", "<cmd>q<cr>", vim.tbl_extend("force", opts, { desc = "Fenster schließen" }))
 
-map("n", "<leader>R", "<cmd>restart<cr>", vim.tbl_extend("force", opts, { desc = "Neustarten" }))
+map("n", "<leader>P", "<cmd>restart<cr>", vim.tbl_extend("force", opts, { desc = "Neustarten" }))
 
 -- пример: удобное закрытие буфера
-map("n", "<leader>c", "<cmd>bdelete<cr>", vim.tbl_extend("force", opts, { desc = "Puffer schließen" }))
+map("n", "<leader>d", "<cmd>bdelete<cr>", vim.tbl_extend("force", opts, { desc = "Puffer schließen" }))
 map("n", "<leader>Q", "<cmd>qa<cr>", vim.tbl_extend("force", opts, { desc = "Alles beenden" }))
 map("n", "|", "<cmd>vsplit<cr>", vim.tbl_extend("force", opts, { desc = "Vertikal teilen" }))
 map("n", "\\", "<cmd>split<cr>", vim.tbl_extend("force", opts, { desc = "Horizontal teilen" }))
@@ -129,8 +129,8 @@ vim.keymap.set("n", "<C-S-Down>", "<cmd>resize -2<cr>", { desc = "Fensterhöhe v
 vim.keymap.set("n", "<C-S-Left>", "<cmd>vertical resize -2<cr>", { desc = "Fensterbreite verkleinern", silent = true })
 vim.keymap.set("n", "<C-S-Right>", "<cmd>vertical resize +2<cr>", { desc = "Fensterbreite vergrößern", silent = true })
 
-vim.keymap.set({ "n", "t" }, "]T", "<cmd>tabnext<cr>", { desc = "Nächster Tab", silent = true })
-vim.keymap.set({ "n", "t" }, "[T", "<cmd>tabprev<cr>", { desc = "Vorheriger Tab", silent = true })
+vim.keymap.set({ "n", "t" }, "]B", "<cmd>tabnext<cr>", { desc = "Nächster Tab", silent = true })
+vim.keymap.set({ "n", "t" }, "[B", "<cmd>tabprev<cr>", { desc = "Vorheriger Tab", silent = true })
 
 vim.opt.tabstop = 4
 -- vim.opt.termguicolors = true
@@ -141,11 +141,11 @@ vim.opt.spelllang = { "en_us", "ru" }
 vim.opt.spelloptions = "camel"
 -- vim.opt.signcolumn = "auto" -- sets vim.opt.signcolumn to auto
 vim.opt.wrap = false
-vim.keymap.set("n", "<leader>uw", function()
+vim.keymap.set("n", "<leader>lw", function()
 	vim.opt_local.wrap = not vim.wo.wrap
 	vim.notify("wrap: " .. tostring(vim.wo.wrap))
 end, { silent = true, desc = "Zeilenumbruch umschalten" })
-vim.keymap.set("n", "<leader>ud", function()
+vim.keymap.set("n", "<leader>ls", function()
 	local enabled = vim.diagnostic.is_enabled()
 	vim.diagnostic.enable(not enabled)
 	local ok, tiny = pcall(require, "tiny-inline-diagnostic")
@@ -158,7 +158,7 @@ vim.keymap.set("n", "<leader>ud", function()
 	end
 	vim.notify("diagnostics: " .. tostring(not enabled))
 end, { silent = true, desc = "Diagnosen umschalten" })
-vim.keymap.set("n", "<leader>us", function()
+vim.keymap.set("n", "<leader>lr", function()
 	vim.opt_local.spell = not vim.wo.spell
 	vim.notify("spell: " .. tostring(vim.wo.spell))
 end, { silent = true, desc = "Rechtschreibprüfung umschalten" })

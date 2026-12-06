@@ -25,15 +25,15 @@ return {
 		-- Note (lazy loading): grug-far.lua defers all it's requires so it's lazy by default
 		-- additional lazy config to defer loading is not really needed...
 		keys = {
-			-- <Leader>s (group header)
+			-- <Leader>r (group header)
 			{
-				"<Leader>s",
+				"<Leader>r",
 				desc = "Suchen und Ersetzen",
 			},
 
-			-- <Leader>ss
+			-- <Leader>rr
 			{
-				"<Leader>ss",
+				"<Leader>rr",
 				function()
 					grug_far_open()
 				end,
@@ -41,9 +41,9 @@ return {
 				mode = "n",
 			},
 
-			-- <Leader>se
+			-- <Leader>rf
 			{
-				"<Leader>se",
+				"<Leader>rf",
 				function()
 					local ext = vim.api.nvim_buf_is_valid(0) and vim.fn.expand("%:e") or ""
 					require("grug-far").open({ prefills = { filesFilter = ext ~= "" and ("*." .. ext) or nil } })
@@ -52,9 +52,9 @@ return {
 				mode = "n",
 			},
 
-			-- <Leader>sf
+			-- <Leader>rt
 			{
-				"<Leader>sf",
+				"<Leader>rt",
 				function()
 					local filter = vim.api.nvim_buf_is_valid(0) and vim.fn.fnameescape(vim.fn.expand("%")) or nil
 					require("grug-far").open({ prefills = { paths = filter } })
@@ -63,9 +63,9 @@ return {
 				mode = "n",
 			},
 
-			-- <Leader>sw
+			-- <Leader>rw
 			{
-				"<Leader>sw",
+				"<Leader>rw",
 				function()
 					local current_word = vim.fn.expand("<cword>")
 					if current_word ~= "" then
@@ -81,9 +81,9 @@ return {
 				mode = "n",
 			},
 
-			-- визуальный режим: <Leader>s
+			-- визуальный режим: <Leader>r
 			{
-				"<Leader>s",
+				"<Leader>r",
 				function()
 					grug_far_open(nil, true)
 				end,
@@ -93,12 +93,23 @@ return {
 		},
 		opts = function(_, opts)
 			opts.transient = true
-			-- Colemak-DH: Weiter/Zurück liegt auf n/e (früher j/k); die verdrängten Aktionen wechseln auf j/k
+			-- Colemak-DH: alle <localleader>-Tasten liegen auf denselben physischen Tasten wie unter QWERTY
 			opts.keymaps = vim.tbl_deep_extend("force", {
+				replace = { n = "<localleader>p" },
+				syncLocations = { n = "<localleader>r" },
+				syncLine = { n = "<localleader>i" },
+				close = { n = "<localleader>d" },
+				historyOpen = { n = "<localleader>b" },
+				refresh = { n = "<localleader>t" },
+				openLocation = { n = "<localleader>y" },
+				abort = { n = "<localleader>z" },
+				swapEngine = { n = "<localleader>f" },
+				previewLocation = { n = "<localleader>u" },
+				swapReplacementInterpreter = { n = "<localleader>c" },
 				applyNext = { n = "<localleader>n" },
 				applyPrev = { n = "<localleader>e" },
-				syncNext = { n = "<localleader>j" },
-				swapEngine = { n = "<localleader>k" },
+				syncNext = { n = "<localleader>k" },
+				syncPrev = { n = "<localleader>;" },
 			}, opts.keymaps or {})
 			if not opts.icons then
 				opts.icons = {}

@@ -4,14 +4,14 @@ return {
 		"neovim/nvim-lspconfig",
 		keys = {
 			{
-				"<Leader>ld",
+				"<Leader>is",
 				function()
 					vim.diagnostic.open_float({ source = true })
 				end,
 				desc = "Diagnose der Zeile anzeigen",
 			},
 			{
-				"<Leader>uh",
+				"<Leader>lm",
 				function()
 					-- Zustand des aktuellen Puffers: LspAttach aktiviert die Hinweise pro Puffer,
 					-- das globale Flag bleibt dabei ausgeschaltet.

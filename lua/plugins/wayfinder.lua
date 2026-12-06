@@ -2,7 +2,7 @@ return {
 	"error311/wayfinder.nvim",
 	keys = {
 		{
-			"<leader>fv",
+			"<leader>tv",
 			"<Plug>(WayfinderOpen)",
 			desc = "Wayfinder öffnen",
 			silent = true,

@@ -10,7 +10,7 @@ return {
 			desc = "Notizpuffer umschalten",
 		},
 		{
-			"<leader>D",
+			"<leader>S",
 			function()
 				Snacks.scratch.select()
 			end,

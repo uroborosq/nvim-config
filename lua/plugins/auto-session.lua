@@ -1,4 +1,4 @@
-local prefix = "<leader>S"
+local prefix = "<leader>R"
 
 -- .lazy.lua, die lazy.nvim beim Start für dieses Verzeichnis lädt (Suche nach oben wie bei lazy)
 local function local_spec(dir)
@@ -12,8 +12,8 @@ return {
 		lazy = false,
 		keys = {
 			{ prefix .. ".", "<cmd>AutoSession restore<cr>", desc = "Sitzung wiederherstellen", silent = true },
-			{ prefix .. "d", "<cmd>AutoSession delete<cr>", desc = "Sitzung löschen", silent = true },
-			{ prefix .. "s", "<cmd>AutoSession search<cr>", desc = "Sitzungen durchsuchen", silent = true },
+			{ prefix .. "s", "<cmd>AutoSession delete<cr>", desc = "Sitzung löschen", silent = true },
+			{ prefix .. "r", "<cmd>AutoSession search<cr>", desc = "Sitzungen durchsuchen", silent = true },
 		},
 		---enables autocomplete for opts
 		---@module "auto-session"

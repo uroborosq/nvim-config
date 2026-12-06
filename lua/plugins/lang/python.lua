@@ -62,7 +62,7 @@ return {
 		"linux-cultist/venv-selector.nvim",
 		enabled = vim.fn.executable("fd") == 1 or vim.fn.executable("fdfind") == 1 or vim.fn.executable("fd-find") == 1,
 		keys = {
-			{ "<Leader>lv", "<Cmd>VenvSelect<CR>", desc = "Virtuelle Umgebung wählen", silent = true },
+			{ "<Leader>iv", "<Cmd>VenvSelect<CR>", desc = "Virtuelle Umgebung wählen", silent = true },
 		},
 		opts = {},
 		cmd = "VenvSelect",

@@ -18,28 +18,28 @@ return {
 				desc = "Vorheriger Hunk",
 			},
 			{
-				prefix .. "l",
+				prefix .. "i",
 				function()
 					require("gitsigns").blame_line({ full = true })
 				end,
 				desc = "Blame der Zeile anzeigen",
 			},
 			{
-				prefix .. "r",
+				prefix .. "p",
 				function()
 					require("gitsigns").reset_hunk()
 				end,
 				desc = "Hunk zurücksetzen",
 			},
 			{
-				prefix .. "s",
+				prefix .. "r",
 				function()
 					require("gitsigns").state_hunk()
 				end,
 				desc = "Hunk stagen",
 			},
 			{
-				prefix .. "B",
+				prefix .. "Z",
 				function()
 					require("gitsigns").blame()
 				end,

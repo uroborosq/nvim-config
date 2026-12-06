@@ -75,7 +75,7 @@ if vim.g.neovide then
 	end, { desc = "Neovide-Deckkraft umschalten" })
 
 	-- Profiler (FPS und Frame-Zeiten) ein-/ausblenden
-	vim.keymap.set("n", "<leader>up", function()
+	vim.keymap.set("n", "<leader>l;", function()
 		vim.g.neovide_profiler = not vim.g.neovide_profiler
 	end, { desc = "Neovide-Profiler umschalten" })
 

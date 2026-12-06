@@ -152,20 +152,20 @@ return {
 				end, { desc = desc })
 			end
 
-			nxo("]k", ts_move.goto_next_start, "@block.outer", "Nächster Blockanfang")
-			nxo("]f", ts_move.goto_next_start, "@function.outer", "Nächster Funktionsanfang")
+			nxo("]e", ts_move.goto_next_start, "@block.outer", "Nächster Blockanfang")
+			nxo("]t", ts_move.goto_next_start, "@function.outer", "Nächster Funktionsanfang")
 			nxo("]a", ts_move.goto_next_start, "@parameter.inner", "Nächster Argumentanfang")
 
-			nxo("]K", ts_move.goto_next_end, "@block.outer", "Nächstes Blockende")
-			nxo("]F", ts_move.goto_next_end, "@function.outer", "Nächstes Funktionsende")
+			nxo("]E", ts_move.goto_next_end, "@block.outer", "Nächstes Blockende")
+			nxo("]T", ts_move.goto_next_end, "@function.outer", "Nächstes Funktionsende")
 			nxo("]A", ts_move.goto_next_end, "@parameter.inner", "Nächstes Argumentende")
 
-			nxo("[k", ts_move.goto_previous_start, "@block.outer", "Vorheriger Blockanfang")
-			nxo("[f", ts_move.goto_previous_start, "@function.outer", "Vorheriger Funktionsanfang")
+			nxo("[e", ts_move.goto_previous_start, "@block.outer", "Vorheriger Blockanfang")
+			nxo("[t", ts_move.goto_previous_start, "@function.outer", "Vorheriger Funktionsanfang")
 			nxo("[a", ts_move.goto_previous_start, "@parameter.inner", "Vorheriger Argumentanfang")
 
-			nxo("[K", ts_move.goto_previous_end, "@block.outer", "Vorheriges Blockende")
-			nxo("[F", ts_move.goto_previous_end, "@function.outer", "Vorheriges Funktionsende")
+			nxo("[E", ts_move.goto_previous_end, "@block.outer", "Vorheriges Blockende")
+			nxo("[T", ts_move.goto_previous_end, "@function.outer", "Vorheriges Funktionsende")
 			nxo("[A", ts_move.goto_previous_end, "@parameter.inner", "Vorheriges Argumentende")
 
 			-- Swap textobjects (n)
@@ -175,12 +175,12 @@ return {
 				end, { desc = desc })
 			end
 
-			nswap(">K", ts_swap.swap_next, "@block.outer", "Block mit nächstem tauschen")
-			nswap(">F", ts_swap.swap_next, "@function.outer", "Funktion mit nächster tauschen")
+			nswap(">E", ts_swap.swap_next, "@block.outer", "Block mit nächstem tauschen")
+			nswap(">T", ts_swap.swap_next, "@function.outer", "Funktion mit nächster tauschen")
 			nswap(">A", ts_swap.swap_next, "@parameter.inner", "Argument mit nächstem tauschen")
 
-			nswap("<K", ts_swap.swap_previous, "@block.outer", "Block mit vorherigem tauschen")
-			nswap("<F", ts_swap.swap_previous, "@function.outer", "Funktion mit vorheriger tauschen")
+			nswap("<E", ts_swap.swap_previous, "@block.outer", "Block mit vorherigem tauschen")
+			nswap("<T", ts_swap.swap_previous, "@function.outer", "Funktion mit vorheriger tauschen")
 			nswap("<A", ts_swap.swap_previous, "@parameter.inner", "Argument mit vorherigem tauschen")
 		end,
 	},

@@ -38,23 +38,23 @@ return {
 			{
 				mode = { "n", "x" },
 				{ "<leader>a", group = "KI / Claude Code" },
-				{ "<leader>b", group = "Puffer" },
-				{ "<leader>f", group = "Suchen" },
+				{ "<leader>z", group = "Puffer" },
+				{ "<leader>t", group = "Suchen" },
 				{ "<leader>g", group = "Git" },
 				{ "<leader>G", group = "Golang" },
-				{ "<leader>h", group = "Harpoon" },
-				{ "<leader>l", group = "LSP" },
-				{ "<leader>m", group = "Markdown" },
-				{ "<leader>n", group = "Mehrfachcursor / Benachrichtigungen" },
-				{ "<leader>p", group = "Plugins" },
-				{ "<leader>r", group = "Pull-Requests" },
-				{ "<leader>s", group = "Suchen und Ersetzen" },
-				{ "<leader>S", group = "Sitzungen" },
-				{ "<leader>t", group = "Tests" },
-				{ "<leader>tc", group = "Testabdeckung" },
-				{ "<leader>u", group = "Oberfläche umschalten" },
-				{ "<leader>y", group = "Hierarchien (Yarn)" },
-				{ "<localleader>t", group = "Aufgaben" },
+				{ "<leader>m", group = "Harpoon" },
+				{ "<leader>i", group = "LSP" },
+				{ "<leader>h", group = "Markdown" },
+				{ "<leader>k", group = "Mehrfachcursor / Benachrichtigungen" },
+				{ "<leader>;", group = "Plugins" },
+				{ "<leader>p", group = "Pull-Requests" },
+				{ "<leader>r", group = "Suchen und Ersetzen" },
+				{ "<leader>R", group = "Sitzungen" },
+				{ "<leader>b", group = "Tests" },
+				{ "<leader>bd", group = "Testabdeckung" },
+				{ "<leader>l", group = "Oberfläche umschalten" },
+				{ "<leader>j", group = "Hierarchien (Yarn)" },
+				{ "<localleader>b", group = "Aufgaben" },
 				{ "[", group = "Vorherige" },
 				{ "]", group = "Nächste" },
 				{ "g", group = "Gehe zu" },
@@ -68,16 +68,16 @@ return {
 			},
 			-- Belegungen, die Plugins selbst anlegen: hier nur die Beschriftung
 			{ "<leader>/", desc = "Kommentar umschalten", mode = { "n", "x" } },
-			{ "<leader>lr", desc = "Umbenennen (Go-Methode über Interfaces, sonst LSP)" },
-			{ "<leader>rC", desc = "Pull-Request erstellen" },
-			{ "<leader>rm", desc = "Pull-Request mergen" },
-			{ "<leader>rq", desc = "Pull-Request schließen" },
-			{ "<leader>rS", desc = "Pull-Request-Statistik" },
-			{ "<leader>tr", desc = "Letzte Aufgabe erneut ausführen" },
+			{ "<leader>ip", desc = "Umbenennen (Go-Methode über Interfaces, sonst LSP)" },
+			{ "<leader>pD", desc = "Pull-Request erstellen" },
+			{ "<leader>ph", desc = "Pull-Request mergen" },
+			{ "<leader>pq", desc = "Pull-Request schließen" },
+			{ "<leader>pR", desc = "Pull-Request-Statistik" },
+			{ "<leader>bp", desc = "Letzte Aufgabe erneut ausführen" },
 			{
 				mode = { "n" },
 				{
-					"<leader>lF",
+					"<leader>iT",
 					function()
 						vim.cmd("write")
 						local file = vim.fn.expand("%:p")
@@ -99,20 +99,20 @@ return {
 					desc = "golangci-lint --fix für aktuelle Datei",
 				},
 
-				{ "<leader>Gc", "<cmd>GoCmt<CR>", desc = "Kommentar generieren", silent = true },
-				{ "<leader>Ge", "<cmd>GoIfErr<CR>", desc = "if err generieren", silent = true },
-				{ "<leader>Gd", "<cmd>GoMod tidy<CR>", desc = "go mod tidy ausführen", silent = true },
+				{ "<leader>Gd", "<cmd>GoCmt<CR>", desc = "Kommentar generieren", silent = true },
+				{ "<leader>Gf", "<cmd>GoIfErr<CR>", desc = "if err generieren", silent = true },
+				{ "<leader>Gs", "<cmd>GoMod tidy<CR>", desc = "go mod tidy ausführen", silent = true },
 				{ "<leader>Gg", "<cmd>GoGenerate %<CR>", desc = "go generate für aktuelle Datei", silent = true },
 				{ "<leader>GG", "<cmd>GoGenerate<CR>", desc = "go generate für alles", silent = true },
 
 				-- без <CR>, чтобы вводить аргументы
-				{ "<leader>Gi", "<cmd>GoImpl ", desc = "Interface implementieren" },
-				{ "<leader>GI", "<cmd>GoMod init ", desc = "go mod init ausführen" },
+				{ "<leader>Gu", "<cmd>GoImpl ", desc = "Interface implementieren" },
+				{ "<leader>GU", "<cmd>GoMod init ", desc = "go mod init ausführen" },
 
 				{ "<leader>Ga", "<cmd>GoTagAdd json<CR>", desc = "JSON-Tags zum Struct hinzufügen", silent = true },
 
-				{ "<leader>Gt", "<cmd>GoTestAdd<CR>", desc = "Tests für aktuelle Methode generieren", silent = true },
-				{ "<leader>GT", "<cmd>GoTestsExp<CR>", desc = "Tests für exportierte Methoden generieren", silent = true },
+				{ "<leader>Gb", "<cmd>GoTestAdd<CR>", desc = "Tests für aktuelle Methode generieren", silent = true },
+				{ "<leader>GB", "<cmd>GoTestsExp<CR>", desc = "Tests für exportierte Methoden generieren", silent = true },
 			},
 			{
 				mode = { "i" },
@@ -120,7 +120,7 @@ return {
 			},
 			{
 				{
-					"<leader>lc",
+					"<leader>id",
 					function()
 						require("telescope.builtin").lsp_incoming_calls()
 					end,
@@ -128,7 +128,7 @@ return {
 					mode = "n",
 				},
 				{
-					"<leader>lC",
+					"<leader>iD",
 					function()
 						require("telescope.builtin").lsp_outgoing_calls()
 					end,
@@ -136,7 +136,7 @@ return {
 					mode = "n",
 				},
 				{
-					"<leader>lA",
+					"<leader>iA",
 					function()
 						vim.lsp.buf.code_action()
 					end,
@@ -144,14 +144,14 @@ return {
 					mode = "n",
 				},
 				{
-					"<leader>lu",
+					"<leader>il",
 					"<cmd>lsp restart<CR>",
 					desc = "LSP neu starten",
 					silent = true,
 					mode = "n",
 				},
 				{
-					"<leader>la",
+					"<leader>ia",
 					function()
 						vim.lsp.buf.code_action({
 							filter = function(action)

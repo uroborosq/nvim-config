@@ -4,14 +4,14 @@ return {
 	opts = {},
 	keys = {
 		{
-			"]r",
+			"]p",
 			function()
 				require("illuminate").goto_next_reference()
 			end,
 			desc = "Nächste Referenz",
 		},
 		{
-			"[r",
+			"[p",
 			function()
 				require("illuminate").goto_prev_reference()
 			end,

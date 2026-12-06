@@ -7,7 +7,7 @@ return {
 
 		local set = vim.keymap.set
 
-		set("n", "<leader>nA", mc.searchAllAddCursors, { desc = "Cursor bei allen Suchtreffern hinzufügen" })
+		set("n", "<leader>kA", mc.searchAllAddCursors, { desc = "Cursor bei allen Suchtreffern hinzufügen" })
 
 		-- Add or skip cursor above/below the main cursor.
 		set({ "n", "x" }, "<up>", function()
@@ -24,16 +24,16 @@ return {
 		end, { desc = "Zeile unterhalb überspringen" })
 
 		-- Add or skip adding a new cursor by matching word/selection
-		set({ "n", "x" }, "<leader>nn", function()
+		set({ "n", "x" }, "<leader>kk", function()
 			mc.matchAddCursor(1)
 		end, { desc = "Cursor beim nächsten Treffer hinzufügen" })
-		set({ "n", "x" }, "<leader>ns", function()
+		set({ "n", "x" }, "<leader>kr", function()
 			mc.matchSkipCursor(1)
 		end, { desc = "Nächsten Treffer überspringen" })
-		set({ "n", "x" }, "<leader>nN", function()
+		set({ "n", "x" }, "<leader>kK", function()
 			mc.matchAddCursor(-1)
 		end, { desc = "Cursor beim vorherigen Treffer hinzufügen" })
-		set({ "n", "x" }, "<leader>nS", function()
+		set({ "n", "x" }, "<leader>kR", function()
 			mc.matchSkipCursor(-1)
 		end, { desc = "Vorherigen Treffer überspringen" })
 
@@ -48,7 +48,7 @@ return {
 			layerSet({ "n", "x" }, "<right>", mc.nextCursor, { desc = "Nächster Cursor" })
 
 			-- Delete the main cursor.
-			layerSet({ "n", "x" }, "<leader>x", mc.deleteCursor, { desc = "Hauptcursor löschen" })
+			layerSet({ "n", "x" }, "<leader>c", mc.deleteCursor, { desc = "Hauptcursor löschen" })
 
 			-- Enable and clear cursors using escape.
 			layerSet("n", "<esc>", function()

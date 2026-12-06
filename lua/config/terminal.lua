@@ -235,10 +235,10 @@ function M.move(target)
 end
 
 local move_maps = {
-	{ "f", "float", "Terminal in Float-Fenster verschieben" },
-	{ "s", "horizontal", "Terminal in horizontalen Split verschieben" },
+	{ "t", "float", "Terminal in Float-Fenster verschieben" },
+	{ "r", "horizontal", "Terminal in horizontalen Split verschieben" },
 	{ "v", "vertical", "Terminal in vertikalen Split verschieben" },
-	{ "t", "tab", "Terminal in neuen Tab verschieben" },
+	{ "b", "tab", "Terminal in neuen Tab verschieben" },
 }
 
 vim.api.nvim_create_autocmd("TermOpen", {
@@ -254,7 +254,7 @@ vim.api.nvim_create_autocmd("TermOpen", {
 })
 
 -- Zoom des aktuellen Fensters umschalten
-vim.keymap.set({ "n", "t" }, "<C-Space>z", function()
+vim.keymap.set({ "n", "t" }, "<C-Space>x", function()
 	if not _G.Snacks then
 		vim.notify("zoom: snacks.nvim nicht verfügbar", vim.log.levels.WARN)
 		return
