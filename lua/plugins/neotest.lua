@@ -73,6 +73,17 @@ return {
 			output = {
 				open_on_run = false,
 			},
+			summary = {
+				-- Colemak-DH: m/n/e/i bewegen, verdrängte Befehle auf h/k/l
+				mappings = {
+					expand_all = "k",
+					jumpto = "l",
+					mark = "h",
+					clear_marked = "H",
+					next_failed = "N",
+					prev_failed = "E",
+				},
+			},
 		},
 		config = function(_, opts)
 			require("neotest").setup(opts)

@@ -15,6 +15,11 @@ return {
 				desc = "Pull-Request-Details",
 			},
 		},
-		opts = {},
+		opts = {
+			-- Colemak-DH: `i` ist Bewegung nach rechts, die Aktion wandert auf `l`
+			overview = {
+				open_image_map = "l",
+			},
+		},
 	},
 }

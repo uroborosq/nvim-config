@@ -63,7 +63,7 @@ return {
 					},
 				},
 				mappings = {
-					edit = "e",
+					edit = "k", -- Colemak-DH: e ist Bewegung nach oben
 					expand = { "<CR>", "<2-LeftMouse>" },
 					open = "o",
 					remove = "d",

@@ -4,7 +4,10 @@ return {
 	"folke/flash.nvim",
 	event = "VeryLazy",
 	---@type Flash.Config
-	opts = {},
+	opts = {
+		-- Colemak-DH: Standardfolge (asdfghjkl qwertyuiop zxcvbnm) nach Tastenposition übertragen
+		labels = "arstgmneioqwfpbjluyzxcdvkh",
+	},
 	keys = {
 		{
 			"s",

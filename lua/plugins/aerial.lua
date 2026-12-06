@@ -10,6 +10,21 @@ return {
 			backends = {
 				go = { "treesitter" },
 			},
+			-- Colemak-DH: Bewegung liegt auf m/n/e/i, daher die hjkl-Standardtasten umlegen
+			keymaps = {
+				["<C-j>"] = false,
+				["<C-k>"] = false,
+				["<C-n>"] = "actions.down_and_scroll",
+				["<C-e>"] = "actions.up_and_scroll",
+				["l"] = false,
+				["L"] = false,
+				["h"] = false,
+				["H"] = false,
+				["i"] = "actions.tree_open",
+				["I"] = "actions.tree_open_recursive",
+				["m"] = "actions.tree_close",
+				["M"] = "actions.tree_close_recursive",
+			},
 			layout = {
 				default_direction = "prefer_left",
 				placement = "edge",

@@ -48,10 +48,10 @@ return {
 
 			["<Up>"] = { "select_prev", "fallback" },
 			["<Down>"] = { "select_next", "fallback" },
-			["<C-j>"] = { "select_next", "fallback" },
 
 			["<C-p>"] = { "snippet_backward", "fallback_to_mappings" },
-			["<C-n>"] = { "snippet_forward", "fallback_to_mappings" },
+			-- Colemak-DH: <C-n> liegt auf der früheren <C-j>-Position, daher zuerst Auswahl, sonst Snippet
+			["<C-n>"] = { "select_next", "snippet_forward", "fallback_to_mappings" },
 
 			["<C-b>"] = { "scroll_documentation_up", "fallback" },
 			["<C-f>"] = { "scroll_documentation_down", "fallback" },

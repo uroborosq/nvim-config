@@ -73,12 +73,26 @@ return {
 				end,
 			},
 			window = {
+				-- Colemak-DH: m/n/e/i bewegen, die verdrängten Befehle liegen auf h/k/l
 				mappings = {
-					h = { "parent_or_close", desc = "Zum Elternknoten / zuklappen" },
-					l = { "child_or_open", desc = "Aufklappen / öffnen" },
+					m = { "parent_or_close", desc = "Zum Elternknoten / zuklappen" },
+					i = { "child_or_open", desc = "Aufklappen / öffnen" },
+					e = "none", -- hoch (globale Belegung)
+					h = "move",
+					k = "toggle_auto_expand_width",
+					l = "show_file_details",
 				},
 			},
+			-- die Quellen belegen "i" selbst (show_file_details) und überschreiben sonst window.mappings
+			buffers = { window = { mappings = { i = { "child_or_open", desc = "Aufklappen / öffnen" } } } },
+			git_status = { window = { mappings = { i = { "child_or_open", desc = "Aufklappen / öffnen" } } } },
 			filesystem = {
+				window = {
+					mappings = { i = { "child_or_open", desc = "Aufklappen / öffnen" } },
+					fuzzy_finder_mappings = {
+						{ n = { n = "move_cursor_down", e = "move_cursor_up" } },
+					},
+				},
 				filtered_items = {
 					visible = true,
 					show_hidden_count = true,

@@ -64,7 +64,7 @@ return {
 			{
 				mode = { "o", "x" },
 				{ "a", group = "Um (außen)" },
-				{ "i", group = "Innerhalb" },
+				{ "l", group = "Innerhalb" }, -- Colemak-DH: l statt i
 			},
 			-- Belegungen, die Plugins selbst anlegen: hier nur die Beschriftung
 			{ "<leader>/", desc = "Kommentar umschalten", mode = { "n", "x" } },

@@ -36,6 +36,8 @@ return {
 			},
 			opts = {
 				animation = false,
+				-- Colemak-DH: Standardfolge (asdfjkl;gh…) nach Tastenposition übertragen
+				letters = "arstneiogmkhxcdvzuywfplbjq;ARSTNEIOGMKHXCDVZUYWFPLBJQ",
 			},
 			version = "*",
 		},

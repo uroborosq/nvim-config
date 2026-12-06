@@ -16,8 +16,28 @@ return {
 				"inline:char",
 			}
 
+			local actions = require("diffview.actions")
+			-- Colemak-DH: Bewegung liegt auf m/n/e/i; hjkl-Standardtasten der Panels umlegen
+			local panel_keys = {
+				{ "n", "j", false },
+				{ "n", "k", false },
+				{ "n", "h", false },
+				{ "n", "n", actions.next_entry, { desc = "Nächster Eintrag" } },
+				{ "n", "e", actions.prev_entry, { desc = "Vorheriger Eintrag" } },
+				{ "n", "i", actions.select_entry, { desc = "Diff des Eintrags öffnen" } },
+				{ "n", "m", actions.close_fold, { desc = "Faltung schließen" } },
+			}
+
 			require("diffview").setup({
 				enhanced_diff_hl = true,
+				keymaps = {
+					file_panel = vim.list_extend({
+						{ "n", "l", actions.listing_style, { desc = "Zwischen Listen- und Baumansicht wechseln" } },
+					}, panel_keys),
+					file_history_panel = vim.list_extend({
+						{ "n", "l", false },
+					}, panel_keys),
+				},
 				hooks = {
 					diff_buf_win_enter = function(_, winid)
 						vim.wo[winid].wrap = true

@@ -93,6 +93,13 @@ return {
 		},
 		opts = function(_, opts)
 			opts.transient = true
+			-- Colemak-DH: Weiter/Zurück liegt auf n/e (früher j/k); die verdrängten Aktionen wechseln auf j/k
+			opts.keymaps = vim.tbl_deep_extend("force", {
+				applyNext = { n = "<localleader>n" },
+				applyPrev = { n = "<localleader>e" },
+				syncNext = { n = "<localleader>j" },
+				swapEngine = { n = "<localleader>k" },
+			}, opts.keymaps or {})
 			if not opts.icons then
 				opts.icons = {}
 			end

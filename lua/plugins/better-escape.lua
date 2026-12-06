@@ -14,20 +14,21 @@ return {
 					["ш"] = {
 						["ш"] = "<esc>",
 					},
-					i = {
-						i = "<esc>",
+					-- Colemak-DH: gleiche physische Taste wie ш (früher QWERTY i)
+					u = {
+						u = "<esc>",
 					},
 				},
 				t = {
-					j = {
-						j = false,
-						k = false,
+					n = {
+						n = false,
+						e = false,
 					},
 					["ш"] = {
 						["ш"] = "<C-\\><C-n>",
 					},
-					i = {
-						i = "<C-\\><C-n>",
+					u = {
+						u = "<C-\\><C-n>",
 					},
 				},
 			},

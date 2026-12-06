@@ -1,6 +1,6 @@
 local M = {}
 
--- Programme, die Ctrl+hjkl selbst verarbeiten (Taste wird durchgereicht)
+-- Programme, die Ctrl+m/n/e/i selbst verarbeiten (Taste wird durchgereicht)
 M.passthrough = { "nvim", "vim", "lazygit", "fzf", "claude" }
 
 -- Dateiinhalt lesen (nil bei Fehler)
@@ -40,25 +40,42 @@ function M.foreground(buf)
 	return (comm:gsub("\n$", ""))
 end
 
--- Tasten für Ctrl+<dir> im Terminalmodus: durchreichen oder Fenster wechseln
-function M.nav_keys(dir, buf)
-	if vim.tbl_contains(M.passthrough, M.foreground(buf)) then
-		return "<C-" .. dir .. ">"
+-- Colemak-DH: Ctrl+m/n/e/i (physisch dort, wo bei QWERTY h/j/k/l liegen) → wincmd-Richtung
+local nav = {
+	m = { dir = "h", desc = "Zum linken Fenster" },
+	n = { dir = "j", desc = "Zum unteren Fenster" },
+	e = { dir = "k", desc = "Zum oberen Fenster" },
+	i = { dir = "l", desc = "Zum rechten Fenster" },
+}
+
+-- <C-m>/<C-i> sind als Bytes identisch mit Enter/Tab. Ein inneres Neovim bekommt sie
+-- deshalb als CSI-u-Sequenz, sonst könnte es sie nicht von Enter/Tab unterscheiden.
+local csi_u = { m = "\27[109;5u", i = "\27[105;5u" }
+
+-- Tasten für Ctrl+<key> im Terminalmodus: durchreichen oder Fenster wechseln
+function M.nav_keys(key, buf)
+	local fg = M.foreground(buf)
+	if vim.tbl_contains(M.passthrough, fg) then
+		if csi_u[key] and fg == "nvim" then
+			local chan = vim.bo[buf].channel
+			vim.schedule(function()
+				pcall(vim.api.nvim_chan_send, chan, csi_u[key])
+			end)
+			return ""
+		end
+		return "<C-" .. key .. ">"
 	end
-	return "<C-\\><C-n><Cmd>wincmd " .. dir .. "<CR>"
+	return "<C-\\><C-n><Cmd>wincmd " .. nav[key].dir .. "<CR>"
 end
 
-local nav_desc = {
-	h = "Zum linken Fenster",
-	j = "Zum unteren Fenster",
-	k = "Zum oberen Fenster",
-	l = "Zum rechten Fenster",
-}
-for dir, desc in pairs(nav_desc) do
-	vim.keymap.set("t", "<C-" .. dir .. ">", function()
-		return M.nav_keys(dir, vim.api.nvim_get_current_buf())
-	end, { expr = true, silent = true, desc = desc })
+for key, spec in pairs(nav) do
+	vim.keymap.set("t", "<C-" .. key .. ">", function()
+		return M.nav_keys(key, vim.api.nvim_get_current_buf())
+	end, { expr = true, silent = true, desc = spec.desc })
 end
+-- Neovim trennt <C-m>/<CR> und <C-i>/<Tab> nur, wenn beide Tasten gemappt sind
+vim.keymap.set("t", "<CR>", "<CR>", { noremap = true, desc = "Enter" })
+vim.keymap.set("t", "<Tab>", "<Tab>", { noremap = true, desc = "Tab" })
 
 vim.keymap.set("t", "<C-Esc>", [[<C-\><C-n>]], { desc = "Terminalmodus verlassen" })
 

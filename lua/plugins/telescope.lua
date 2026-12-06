@@ -223,14 +223,24 @@ return {
 
 			local mappings = {
 				i = {
-					["<C-j>"] = action.move_selection_next,
-					["<C-k>"] = action.move_selection_previous,
+					-- Colemak-DH: n/e = runter/hoch
+					["<C-n>"] = action.move_selection_next,
+					["<C-e>"] = action.move_selection_previous,
 					["<C-f>"] = action.preview_scrolling_left,
 					["<C-b>"] = action.preview_scrolling_right,
 					["<C-s>"] = flash,
 				},
 				n = {
 					s = flash,
+					-- Colemak-DH: n/e bewegen; M/H/I = oben/Mitte/unten (wie die globale Vertauschung)
+					["n"] = action.move_selection_next,
+					["e"] = action.move_selection_previous,
+					["j"] = false,
+					["k"] = false,
+					["M"] = action.move_to_top,
+					["H"] = action.move_to_middle,
+					["I"] = action.move_to_bottom,
+					["L"] = false,
 				},
 			}
 			-- <C-1>…<C-9> öffnen den n-ten Treffer

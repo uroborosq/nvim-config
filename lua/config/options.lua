@@ -59,19 +59,69 @@ map("n", "<leader>Q", "<cmd>qa<cr>", vim.tbl_extend("force", opts, { desc = "All
 map("n", "|", "<cmd>vsplit<cr>", vim.tbl_extend("force", opts, { desc = "Vertikal teilen" }))
 map("n", "\\", "<cmd>split<cr>", vim.tbl_extend("force", opts, { desc = "Horizontal teilen" }))
 
-vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Zum linken Fenster" })
-vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Zum rechten Fenster" })
-vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Zum unteren Fenster" })
-vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Zum oberen Fenster" })
+-- Colemak-DH: Bewegung liegt auf m/n/e/i (physisch dort, wo bei QWERTY h/j/k/l liegen).
+-- Die Paare werden vollständig getauscht: h=Marke, j=nächster Treffer, k=Wortende, l=Einfügen
+-- (in x/o ist l das "inner"-Präfix, z. B. dlw). Großbuchstaben analog.
+local colemak_swap = {
+	{ "m", "h", "Links" },
+	{ "n", "j", "Runter" },
+	{ "e", "k", "Hoch" },
+	{ "i", "l", "Rechts" },
+	{ "h", "m", "Marke setzen" },
+	{ "j", "n", "Nächster Suchtreffer" },
+	{ "k", "e", "Wortende" },
+	{ "l", "i", "Einfügen / inneres Textobjekt" },
+	{ "M", "H", "Zum oberen Bildschirmrand" },
+	{ "N", "J", "Zeilen verbinden" },
+	{ "I", "L", "Zum unteren Bildschirmrand" },
+	{ "H", "M", "Zur Bildschirmmitte" },
+	{ "J", "N", "Vorheriger Suchtreffer" },
+	{ "K", "E", "WORT-Ende" },
+	{ "L", "I", "Am Zeilenanfang einfügen" },
+	{ "gn", "gj", "Bildschirmzeile runter" },
+	{ "ge", "gk", "Bildschirmzeile hoch" },
+	{ "gj", "gn", "Nächsten Suchtreffer auswählen" },
+	{ "gk", "ge", "Zum vorherigen Wortende" },
+}
+for _, m in ipairs(colemak_swap) do
+	vim.keymap.set({ "n", "x", "o" }, m[1], m[2], { noremap = true, desc = m[3] })
+end
+-- E übernimmt K: LSP-Hover, sonst keywordprg. Das globale K-Mapping oben verhindert,
+-- dass Neovim sein puffer-lokales Standard-K (Hover) setzt.
+vim.keymap.set({ "x", "o" }, "E", "K", { noremap = true, desc = "Schlüsselwort nachschlagen" })
+vim.keymap.set("n", "E", function()
+	if #vim.lsp.get_clients({ bufnr = 0, method = "textDocument/hover" }) > 0 then
+		vim.lsp.buf.hover()
+	else
+		vim.cmd.normal({ "K", bang = true })
+	end
+end, { desc = "Hover / Schlüsselwort nachschlagen" })
 
--- langmap greift nicht bei Strg-Kombinationen: im russischen Layout kommt <C-р> statt <C-h> an.
--- remap leitet auf die lateinische Taste um, damit alle ihre Mappings greifen
--- (Fensterwechsel, Terminal, Telescope, blink).
-for ru, en in pairs({ ["р"] = "h", ["о"] = "j", ["л"] = "k", ["д"] = "l" }) do
-	vim.keymap.set({ "n", "x", "s", "o", "i", "c", "t" }, "<C-" .. ru .. ">", "<C-" .. en .. ">", {
-		remap = true,
-		desc = "Strg+" .. en .. " (russisches Layout)",
-	})
+-- <C-w>-Befehle: Richtungen auf m/n/e/i, die verdrängten Befehle auf h/j/k/l
+for _, pair in ipairs({ { "m", "h" }, { "n", "j" }, { "e", "k" }, { "i", "l" } }) do
+	for _, p in ipairs({ pair, { pair[1]:upper(), pair[2]:upper() } }) do
+		vim.keymap.set("n", "<C-w>" .. p[1], "<C-w>" .. p[2], { noremap = true, desc = "Fenster: <C-w>" .. p[2] })
+		vim.keymap.set("n", "<C-w>" .. p[2], "<C-w>" .. p[1], { noremap = true, desc = "Fenster: <C-w>" .. p[1] })
+	end
+end
+
+vim.keymap.set("n", "<C-m>", "<C-w>h", { desc = "Zum linken Fenster" })
+vim.keymap.set("n", "<C-i>", "<C-w>l", { desc = "Zum rechten Fenster" })
+vim.keymap.set("n", "<C-n>", "<C-w>j", { desc = "Zum unteren Fenster" })
+vim.keymap.set("n", "<C-e>", "<C-w>k", { desc = "Zum oberen Fenster" })
+-- Neovim trennt <C-m>/<CR> und <C-i>/<Tab> nur, wenn beide Tasten gemappt sind:
+-- ohne diese beiden Zeilen würden Enter und Tab das Fenster wechseln.
+vim.keymap.set("n", "<CR>", "<CR>", { noremap = true, desc = "Enter" })
+vim.keymap.set("n", "<Tab>", "<Tab>", { noremap = true, desc = "Sprungliste vorwärts" })
+
+-- langmap greift nicht bei Strg-Kombinationen: im russischen Layout kommt <C-р> statt <C-m> an.
+-- Die lateinische Taste wird neu eingespeist, damit alle ihre Mappings greifen
+-- (Fensterwechsel, Terminal, Telescope, blink). nvim_input statt remap, weil eine rechte
+-- Seite "<C-m>"/"<C-i>" zu <CR>/<Tab> vereinfacht würde.
+for ru, en in pairs({ ["р"] = "m", ["о"] = "n", ["л"] = "e", ["д"] = "i" }) do
+	vim.keymap.set({ "n", "x", "s", "o", "i", "c", "t" }, "<C-" .. ru .. ">", function()
+		vim.api.nvim_input("<C-" .. en .. ">")
+	end, { desc = "Strg+" .. en .. " (russisches Layout)" })
 end
 
 vim.keymap.set("n", "<C-S-Up>", "<cmd>resize +2<cr>", { desc = "Fensterhöhe vergrößern", silent = true })
@@ -118,8 +168,33 @@ vim.opt.softtabstop = 4
 -- vim.opt.laststatus = 3
 vim.opt.autoread = true
 vim.opt.expandtab = true
-vim.opt.langmap =
-	'ФИСВУАПРШОЛДЬТЩЗЙКЫЕГМЦЧНЯХЪБЮЖфисвуапршолдьтщзйкыегмцчняхъюэ;ABCDEFGHIJKLMNOPQRSTUVWXYZ{}<>:abcdefghijklmnopqrstuvwxyz[]."'
+-- ЙЦУКЕН → Colemak-DH (ANSI): jede russische Taste verhält sich wie dieselbe physische Taste.
+-- Mappings greifen bei per langmap übersetzten Mehrbyte-Zeichen nicht (р → m würde das
+-- eingebaute m auslösen, nicht das Mapping m → h). Deshalb steht der m/n/e/i-Tausch von oben
+-- hier schon im Ziel: р liefert direkt h, ь (physisch h) liefert m usw.
+local langmap_swap = {}
+for a, b in pairs({ m = "h", n = "j", e = "k", i = "l" }) do
+	langmap_swap[a], langmap_swap[b] = b, a
+	langmap_swap[a:upper()], langmap_swap[b:upper()] = b:upper(), a:upper()
+end
+local langmap = {}
+local function add_langmap(ru, en)
+	local i = 0
+	for ch in ru:gmatch("[%z\1-\127\194-\244][\128-\191]*") do
+		i = i + 1
+		local target = en:sub(i, i)
+		target = langmap_swap[target] or target
+		-- , ; " | und \ müssen in langmap mit Backslash maskiert werden
+		langmap[#langmap + 1] = ch .. target:gsub('[,;"|\\]', "\\%0")
+	end
+end
+add_langmap("йцукенгшщзхъ", "qwfpbjluy;[]")
+add_langmap("фывапролджэ", "arstgmneio'")
+add_langmap("ячсмитьбю", "xcdvzkh,.")
+add_langmap("ЙЦУКЕНГШЩЗХЪ", "QWFPBJLUY:{}")
+add_langmap("ФЫВАПРОЛДЖЭ", 'ARSTGMNEIO"')
+add_langmap("ЯЧСМИТЬБЮ", "XCDVZKH<>")
+vim.opt.langmap = langmap
 vim.o.autoread = true
 vim.g.autoread = true
 
