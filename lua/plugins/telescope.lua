@@ -9,7 +9,9 @@ local function buf_label(buf)
 			return t.bufnr == buf
 		end)
 		if term then
-			return term.id .. ": " .. (term.display_name or vim.fn.fnamemodify(vim.split(term.name or "", ";")[1], ":t"))
+			return term.id
+				.. ": "
+				.. (term.display_name or vim.fn.fnamemodify(vim.split(term.name or "", ";")[1], ":t"))
 		end
 		return "term: " .. (require("config.terminal").foreground(buf) or "?")
 	end
@@ -198,8 +200,7 @@ return {
 					desc = "Puffer suchen",
 				},
 				{ search_prefix .. "w", builtin.live_grep, desc = "Text suchen (Live-Grep)" },
-				{ search_prefix .. "t", tab_picker, desc = "Tabs durchsuchen" },
-				{ search_prefix .. "T", builtin.colorscheme, desc = "Farbschema wählen" },
+				{ search_prefix .. "t", builtin.colorscheme, desc = "Farbschema wählen" },
 				{
 					search_prefix .. "z",
 					function()
@@ -207,7 +208,12 @@ return {
 					end,
 					desc = "Verzeichnisse suchen (zoxide)",
 				},
-				{ search_prefix .. "n", "<cmd>Telescope notify<cr>", desc = "Benachrichtigungen durchsuchen", silent = true },
+				{
+					search_prefix .. "n",
+					"<cmd>Telescope notify<cr>",
+					desc = "Benachrichtigungen durchsuchen",
+					silent = true,
+				},
 				{ lang_prefix .. "s", "<cmd>Telescope aerial<cr>", desc = "Symbole suchen (Aerial)", silent = true },
 				{ lang_prefix .. "D", builtin.diagnostics, desc = "Diagnosen anzeigen" },
 				{ lang_prefix .. "R", builtin.lsp_references, desc = "Referenzen suchen" },
