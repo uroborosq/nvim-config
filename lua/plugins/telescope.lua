@@ -201,7 +201,7 @@ return {
 				},
 				{ search_prefix .. "w", builtin.live_grep, desc = "Text suchen (Live-Grep)" },
 				{ "<leader><leader>", tab_picker, desc = "Tabs durchsuchen" },
-				{ search_prefix .. "T", builtin.colorscheme, desc = "Farbschema wählen" },
+				{ search_prefix .. "t", builtin.colorscheme, desc = "Farbschema wählen" },
 				{
 					search_prefix .. "z",
 					function()
