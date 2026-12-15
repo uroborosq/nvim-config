@@ -37,7 +37,7 @@ return {
 			opts = {
 				animation = false,
 			},
-			version = "*",
+			-- kein version = "*": v1.9.1 nutzt das in Nvim 0.13 entfernte BufModifiedSet, der Fix ist nur in master
 		},
 	},
 }

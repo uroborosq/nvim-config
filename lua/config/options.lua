@@ -120,6 +120,29 @@ vim.opt.autoread = true
 vim.opt.expandtab = true
 vim.opt.langmap =
 	'ФИСВУАПРШОЛДЬТЩЗЙКЫЕГМЦЧНЯХЪБЮЖфисвуапршолдьтщзйкыегмцчняхъюэ;ABCDEFGHIJKLMNOPQRSTUVWXYZ{}<>:abcdefghijklmnopqrstuvwxyz[]."'
+
+-- Im Terminalmodus wendet Nvim langmap bei der Mapping-Suche an: »о« trifft das t-Mapping »j«
+-- von better-escape und kommt als »j« im Terminal an. Daher langmap im Terminalmodus abschalten.
+local langmap_group = vim.api.nvim_create_augroup("TerminalLangmap", { clear = true })
+local saved_langmap
+vim.api.nvim_create_autocmd("TermEnter", {
+	group = langmap_group,
+	callback = function()
+		if vim.o.langmap ~= "" then
+			saved_langmap = vim.o.langmap
+			vim.o.langmap = ""
+		end
+	end,
+})
+vim.api.nvim_create_autocmd("TermLeave", {
+	group = langmap_group,
+	callback = function()
+		if saved_langmap then
+			vim.o.langmap = saved_langmap
+			saved_langmap = nil
+		end
+	end,
+})
 vim.o.autoread = true
 vim.g.autoread = true
 
