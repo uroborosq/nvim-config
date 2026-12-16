@@ -2,6 +2,9 @@ return {
 	{
 		"uroborosq/uq-markdown",
 		ft = { "markdown" },
+		opts = {
+			mermaid_config = vim.fn.stdpath("config") .. "/mermaid.json",
+		},
 		keys = {
 			{ "<Leader>mm", "<cmd>MdPreviewToggle<cr>", desc = "Markdown-Vorschau umschalten", silent = true },
 		},
