@@ -99,6 +99,10 @@ vim.api.nvim_create_autocmd({ "WinLeave", "BufLeave" }, {
 
 -- Modus verzögert anpassen (synchrones startinsert leckt in Nicht-Terminal-Puffer)
 local function maybe_insert(buf)
+	-- kitty-scrollback.nvim: Terminalmodus öffnet dort das Paste-Fenster und bricht das Laden ab
+	if vim.env.KITTY_SCROLLBACK_NVIM == "true" then
+		return
+	end
 	vim.schedule(function()
 		if not vim.api.nvim_buf_is_valid(buf) or vim.api.nvim_get_current_buf() ~= buf then
 			return
