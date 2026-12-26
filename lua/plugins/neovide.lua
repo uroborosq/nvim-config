@@ -47,17 +47,17 @@ if vim.g.neovide then
 		vim.o.guifont = font .. ":h" .. tostring(size)
 	end
 
-	-- Alt+- / Alt++ in allen Modi; Alt+= für + ohne Shift
+	-- Strg+- / Strg++ in allen Modi; Strg+= für + ohne Shift.
+	-- Strg+Plus kommt physisch als Strg+Shift+= an: je nach Neovide-Version als <C-+> oder <C-S-=>.
 	local modes = { "n", "i", "v", "t" }
-	vim.keymap.set(modes, "<A-->", function()
+	vim.keymap.set(modes, "<C-->", function()
 		resize_font(-1)
 	end, { desc = "Schrift verkleinern" })
-	vim.keymap.set(modes, "<A-+>", function()
-		resize_font(1)
-	end, { desc = "Schrift vergrößern" })
-	vim.keymap.set(modes, "<A-=>", function()
-		resize_font(1)
-	end, { desc = "Schrift vergrößern" })
+	for _, lhs in ipairs({ "<C-+>", "<C-S-=>", "<C-=>" }) do
+		vim.keymap.set(modes, lhs, function()
+			resize_font(1)
+		end, { desc = "Schrift vergrößern" })
+	end
 
 	-- Neovide verarbeitet Ctrl+Shift+V nicht selbst (anders als ein Terminalemulator):
 	-- Zwischenablage per nvim_paste an den Job senden (mit Bracketed Paste)

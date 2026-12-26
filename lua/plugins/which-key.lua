@@ -61,6 +61,21 @@ return {
 				{ "z", group = "Faltung und Ansicht" },
 				{ "<c-w>", group = "Fenster" },
 			},
+			-- <leader>w verhält sich wie <C-w>: proxy übernimmt alle unter <c-w> bekannten Tasten und führt
+			-- sie mit remap aus (auch eigene wie <C-w>t). <leader>ww (Speichern, options.lua) überdeckt <C-w>w.
+			{ "<leader>w", proxy = "<c-w>", group = "Fenster", mode = "n" },
+			-- Eingebaute <C-w>-Befehle ohne which-key-Voreinstellung: erst die Beschriftung macht sie
+			-- im Popup sichtbar und über <leader>w erreichbar
+			{
+				mode = "n",
+				{ "<c-w>c", desc = "Fenster schließen" },
+				{ "<c-w>n", desc = "Neues Fenster" },
+				{ "<c-w>p", desc = "Zum vorherigen Fenster" },
+				{ "<c-w>W", desc = "Zum Fenster davor wechseln" },
+				{ "<c-w>r", desc = "Fenster rotieren (vorwärts)" },
+				{ "<c-w>R", desc = "Fenster rotieren (rückwärts)" },
+				{ "<c-w>b", desc = "Zum untersten Fenster" },
+			},
 			{
 				mode = { "o", "x" },
 				{ "a", group = "Um (außen)" },

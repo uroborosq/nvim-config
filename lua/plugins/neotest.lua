@@ -45,14 +45,14 @@ return {
 				desc = "Ausgabefenster öffnen",
 			},
 			{
-				"]t",
+				"]T",
 				function()
 					require("neotest").jump.next()
 				end,
 				desc = "Nächster Test",
 			},
 			{
-				"[t",
+				"[T",
 				function()
 					require("neotest").jump.prev()
 				end,

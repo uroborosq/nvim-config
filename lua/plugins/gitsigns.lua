@@ -34,7 +34,7 @@ return {
 			{
 				prefix .. "s",
 				function()
-					require("gitsigns").state_hunk()
+					require("gitsigns").stage_hunk()
 				end,
 				desc = "Hunk stagen",
 			},

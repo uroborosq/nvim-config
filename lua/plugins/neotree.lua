@@ -30,12 +30,6 @@ return {
 					desc = "Schwebenden Dateimanager umschalten",
 				},
 				{
-					"<Leader>o",
-					"<cmd>Neotree filesystem float reveal toggle<cr>",
-					silent = true,
-					desc = "Schwebenden Dateimanager umschalten",
-				},
-				{
 					"<Leader>E",
 					"<cmd>Neotree filesystem left reveal toggle<cr>",
 					silent = true,

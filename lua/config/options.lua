@@ -48,7 +48,10 @@ vim.keymap.set({ "n", "v" }, "c", '"_c', { noremap = true, desc = "Ändern ohne 
 vim.keymap.set({ "n", "v" }, "p", "P", { noremap = true, desc = "Einfügen ohne Register zu überschreiben" })
 vim.keymap.set({ "n" }, "<esc>", "<cmd>noh<cr>", { silent = true, desc = "Suchhervorhebung aufheben" })
 
-map("n", "<leader>w", "<cmd>w<cr>", vim.tbl_extend("force", opts, { desc = "Datei speichern" }))
+-- <leader>w ist das Fensterpräfix: which-key leitet es per proxy auf <C-w> um (lua/plugins/which-key.lua).
+-- Hier bewusst kein echtes Mapping auf <leader>w, sonst führt which-key es sofort aus und zeigt kein Popup.
+-- <leader>ww überdeckt dabei absichtlich <C-w>w.
+map("n", "<leader>ww", "<cmd>w<cr>", vim.tbl_extend("force", opts, { desc = "Datei speichern" }))
 map("n", "<leader>q", "<cmd>q<cr>", vim.tbl_extend("force", opts, { desc = "Fenster schließen" }))
 
 map("n", "<leader>R", "<cmd>restart<cr>", vim.tbl_extend("force", opts, { desc = "Neustarten" }))
@@ -74,13 +77,13 @@ for ru, en in pairs({ ["р"] = "h", ["о"] = "j", ["л"] = "k", ["д"] = "l" }) 
 	})
 end
 
-vim.keymap.set("n", "<C-S-Up>", "<cmd>resize +2<cr>", { desc = "Fensterhöhe vergrößern", silent = true })
-vim.keymap.set("n", "<C-S-Down>", "<cmd>resize -2<cr>", { desc = "Fensterhöhe verkleinern", silent = true })
-vim.keymap.set("n", "<C-S-Left>", "<cmd>vertical resize -2<cr>", { desc = "Fensterbreite verkleinern", silent = true })
-vim.keymap.set("n", "<C-S-Right>", "<cmd>vertical resize +2<cr>", { desc = "Fensterbreite vergrößern", silent = true })
+vim.keymap.set("n", "<C-A-k>", "<cmd>resize +2<cr>", { desc = "Fensterhöhe vergrößern", silent = true })
+vim.keymap.set("n", "<C-A-j>", "<cmd>resize -2<cr>", { desc = "Fensterhöhe verkleinern", silent = true })
+vim.keymap.set("n", "<C-A-h>", "<cmd>vertical resize -2<cr>", { desc = "Fensterbreite verkleinern", silent = true })
+vim.keymap.set("n", "<C-A-l>", "<cmd>vertical resize +2<cr>", { desc = "Fensterbreite vergrößern", silent = true })
 
-vim.keymap.set({ "n", "t" }, "]T", "<cmd>tabnext<cr>", { desc = "Nächster Tab", silent = true })
-vim.keymap.set({ "n", "t" }, "[T", "<cmd>tabprev<cr>", { desc = "Vorheriger Tab", silent = true })
+vim.keymap.set({ "n", "t" }, "]t", "<cmd>tabnext<cr>", { desc = "Nächster Tab", silent = true })
+vim.keymap.set({ "n", "t" }, "[t", "<cmd>tabprev<cr>", { desc = "Vorheriger Tab", silent = true })
 
 vim.opt.tabstop = 4
 -- vim.opt.termguicolors = true

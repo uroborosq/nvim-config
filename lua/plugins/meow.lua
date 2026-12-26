@@ -9,12 +9,6 @@ return {
 		vim.keymap.set("n", "<leader>yT", function()
 			require("meow.yarn").open_tree("type_hierarchy", "subtypes")
 		end, { desc = "Typhierarchie (Untertypen)" })
-		vim.keymap.set("n", "<leader>yc", function()
-			require("meow.yarn").open_tree("call_hierarchy", "callers")
-		end, { desc = "Aufrufhierarchie (Aufrufer)" })
-		vim.keymap.set("n", "<leader>yC", function()
-			require("meow.yarn").open_tree("call_hierarchy", "callees")
-		end, { desc = "Aufrufhierarchie (Aufgerufene)" })
 		vim.keymap.set("n", "<leader>yl", "<Plug>(MeowYarnLast)", { desc = "Letzte Hierarchie erneut öffnen" })
 
 		-- Or using commands
