@@ -41,7 +41,6 @@ return {
 				{ "<leader>b", group = "Puffer" },
 				{ "<leader>f", group = "Suchen" },
 				{ "<leader>g", group = "Git" },
-				{ "<leader>G", group = "Golang" },
 				{ "<leader>h", group = "Harpoon" },
 				{ "<leader>l", group = "LSP" },
 				{ "<leader>m", group = "Markdown" },
@@ -113,21 +112,6 @@ return {
 					end,
 					desc = "golangci-lint --fix für aktuelle Datei",
 				},
-
-				{ "<leader>Gc", "<cmd>GoCmt<CR>", desc = "Kommentar generieren", silent = true },
-				{ "<leader>Ge", "<cmd>GoIfErr<CR>", desc = "if err generieren", silent = true },
-				{ "<leader>Gd", "<cmd>GoMod tidy<CR>", desc = "go mod tidy ausführen", silent = true },
-				{ "<leader>Gg", "<cmd>GoGenerate %<CR>", desc = "go generate für aktuelle Datei", silent = true },
-				{ "<leader>GG", "<cmd>GoGenerate<CR>", desc = "go generate für alles", silent = true },
-
-				-- без <CR>, чтобы вводить аргументы
-				{ "<leader>Gi", "<cmd>GoImpl ", desc = "Interface implementieren" },
-				{ "<leader>GI", "<cmd>GoMod init ", desc = "go mod init ausführen" },
-
-				{ "<leader>Ga", "<cmd>GoTagAdd json<CR>", desc = "JSON-Tags zum Struct hinzufügen", silent = true },
-
-				{ "<leader>Gt", "<cmd>GoTestAdd<CR>", desc = "Tests für aktuelle Methode generieren", silent = true },
-				{ "<leader>GT", "<cmd>GoTestsExp<CR>", desc = "Tests für exportierte Methoden generieren", silent = true },
 			},
 			{
 				mode = { "i" },
